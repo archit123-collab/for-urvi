@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Urvi 💗</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to bottom, #ffd6e8, #ffffff);
+    overflow-x: hidden;
+overflow-y: auto;
+}
+
+.page {
+    display: none;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+
+}
+
+.active {
+    display: flex;
+}
+
+h1 {
+    color: #ff4da6;
+    font-size: 3em;
+    text-shadow: 2px 2px 10px #ff99cc;
+    position: relative;
+    z-index: 10;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    color: #ff4da6;
+    cursor: pointer;
+    box-shadow: 0 0 10px pink;
+    margin-top: 15px;
+}
+
+.float {
+    position: absolute;
+    width: 22vw;
+    max-width: 120px;
+    min-width: 70px;
+    border-radius: 15px;
+    animation: floaty 6s infinite ease-in-out;
+}
+
+@keyframes floaty {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+#maze{
+    position:relative;
+    width:400px;
+    height:500px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    border:5px solid #ff8dc7;
+    box-shadow:0 0 30px rgba(255,105,180,0.4);
+}
+
+.wall{
+    position:absolute;
+    background:#ff9ccf;
+}
+
+.vertical{
+    width:20px;
+    height:150px;
+}
+
+.horizontal{
+    width:180px;
+    height:20px;
+}
+
+#player{
+    position:absolute;
+    left:20px;
+    top:20px;
+    font-size:30px;
+    transition:0.1s;
+}
+
+#goal{
+    position:absolute;
+    right:20px;
+    bottom:20px;
+    font-size:24px;
+    color:#ff4da6;
+    font-weight:bold;
+}
+
+.win-screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,192,203,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+}
+.controls{
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+.controls button{
+    font-size:28px;
+    padding:10px 18px;
+    border:none;
+    border-radius:15px;
+    background:#ffb6d9;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 10px pink;
+}
+#memoryGame{
+    position:relative;
+    width:90%;
+    max-width:500px;
+    height:600px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    border:5px solid #ff9fcf;
+    margin-top:20px;
+}
+
+#basket{
+    position:absolute;
+    bottom:20px;
+    left:180px;
+    font-size:50px;
+    transition:0.1s;
+}
+
+.falling{
+    position:absolute;
+    font-size:40px;
+    animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        top:-50px;
+    }
+    to{
+        top:650px;
+    }
+}
+
+#memoryScore{
+    margin-top:20px;
+    font-size:26px;
+    color:#ff4da6;
+    font-weight:bold;
+}
+.hearts::before {
+    content: "💗 💖 💕 💓 💘 💗 💖";
+    position: absolute;
+    width: 100%;
+    animation: heartsMove 12s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes heartsMove {
+    0% { transform: translateY(100%); }
+    100% { transform: translateY(-100%); }
+}
+
+canvas {
+    border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>This is for the most special girl in my life... Urvi 💗</h1>
+    <button onclick="startExperience()">Enter 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1>Happy Birthday Sweetheart 🎂💗</h1>
+
+    <div class="hearts"></div>
+
+    <img src="photo1.jpg" class="float" style="top:10%; left:5%;">
+    <img src="photo2.jpg" class="float" style="top:80%; left:10%;">
+    <img src="photo3.jpg" class="float" style="top:10%; right:5%;">
+    <img src="photo4.jpg" class="float" style="top:80%; right:10%;">
+
+    <img src="bambi.jpg" class="float" style="top:20%; left:40%; width:80px;">
+    <img src="rapunzel.jpg" class="float" style="top:70%; left:50%; width:80px;">
+    <img src="ladytramp.jpg" class="float" style="top:50%; right:30%; width:80px;">
+    <img src="olaf.jpg" class="float" style="top:30%; right:40%; width:80px;">
+
+    <button onclick="goToGame()">Next 💖</button>
+</div>
+
+<!-- GAME PAGE -->
+<div id="page3" class="page">
+
+    <h1>Catch My Love 💗</h1>
+    <p id="instructions">Collect 20 love coins 💕</p>
+
+    <button id="startBtn" onclick="startGame()">Start Game 💗</button>
+
+    <canvas id="gameCanvas" width="400" height="500" style="background:white; display:none;"></canvas>
+
+    <p id="score" style="display:none;">Score: 0 / 20</p>
+
+    <div id="gameOver" style="display:none;">
+        <h2>You collected all my love 💖</h2>
+        <button onclick="goToLetter()">Open Your Letter 💌</button>
+    </div>
+
+</div>
+
+<!-- LETTER PAGE -->
+<div id="page4" class="page">
+     <div class="letterBox">
+
+        <h1>How I Fell For You 💌</h1>
+
+        <div class="letterHearts"></div>
+
+        <div class="letterText">
+
+            <p>
+                Happy birthday my love 💗
+                <br><br>
+
+                I can’t tell u in words how happy I am today. First of all I would like to tell you that I love you a lot and u mean a lot in my life. You are the reason for me to actually come to that shit place we call college 😭💗
+                <br><br>
+
+                I will admit something today on your birthday… yes I think I liked you in 1st sem. Now don’t start jumping because I admitted it 😭. I say maybe because in reality I don’t really care for anyone like I do for u and I have been doing it since 1st sem.
+                <br><br>
+
+                And the boy who doesn’t remember what he ate in breakfast remembers what you wore on the first day of college… then I also think this mad boy fell in love the moment he saw you… and I am that mad boy 💖
+                <br><br>
+
+                I remember when I first noticed your smile… it literally took my breath away. The soft lips with that light shade of pink and that cute smile and that little tilt in your head when you smileeee… oh my god Urvii you kill it 😭💕
+                <br><br>
+
+                I am so happy to be a part of your life and a reason behind your smile.
+                <br><br>
+
+                If I had one wish… it would definitely be a lot of money and you smiling happily like a small child 😭💗. And yes money because realistically I need it to buy you clothes and food because I want to see you happy all my life.
+                <br><br>
+
+                The sound of your laugh feels like therapy to me and melody to my ears because it’s the most innocent and childish laugh I’ve ever heard. Don’t feel bad for me calling it childish… I mean it in the purest way possible 💖
+                <br><br>
+
+                You hold an innocence and love that genuinely makes me believe in pure love.
+                <br><br>
+
+                You won’t believe me but I remember every tiny detail about you… from the mole on your lips to the food you don’t like, the way you want to be left alone when angry and all the childishness you hide because of the world.
+                <br><br>
+
+                But believe me when I say this… I would never use you and I’ll always understand the baby side of you because that’s exactly what I love about you 💗
+                <br><br>
+
+                I know you need to stay tough around the world… but whenever you come to me, you can leave all that toughness behind and just be the goofy and soft person you always want to be.
+                <br><br>
+
+                Urvii… the time we’ve spent together is something no one else can understand. The fights, the laughs, the care and even the peace of simply sitting around each other genuinely feels like heaven.
+                <br><br>
+
+                You may think sometimes that it’s difficult to love you… but honestly it’s not.
+                <br><br>
+
+                You’re not like other girls.
+                You are different.
+                You are unique.
+                And that’s exactly what someone who truly loves you should understand 💖
+                <br><br>
+
+                Never think you are hard to love because there will always be one person named Archit Parikh following behind your footsteps just to comfort you and love you in the most unique way possible…
+                <br><br>
+
+                because you are not just another girl…
+                <br><br>
+
+                you are my girl 💗
+                <br><br>
+
+                I LOVEEEEEEE YOUUUUU A LOTTT URVIIII 😭💖
+                <br><br>
+
+                Now get ready for the next game kaju 😏💗
+            </p>
+
+        </div>
+
+        <!-- LETTER PHOTOS -->
+        <div class="memoryGallery">
+
+            <img src="photo6.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+            <img src="photo7.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+            <img src="photo8.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+            <img src="photo2.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+
+        </div>
+
+        <button onclick="goToMaze()">
+    Next Game 💖
+</button>
+
+    </div>
+
+</div>
+</div>
+<!-- PAGE 5 : MAZE GAME -->
+<div id="page5" class="page">
+
+    <h1>Find Your Way To Urvi 💗</h1>
+
+    <p style="font-size:22px;">
+        Guide the heart to Urvi 🌸
+    </p>
+
+    <div id="maze">
+
+        <div class="wall vertical" style="left:100px; top:0;"></div>
+        <div class="wall horizontal" style="left:100px; top:120px;"></div>
+        <div class="wall vertical" style="left:250px; top:120px;"></div>
+        <div class="wall horizontal" style="left:0px; top:250px;"></div>
+        <div class="wall vertical" style="left:150px; top:250px;"></div>
+        <div class="wall horizontal" style="left:150px; top:380px;"></div>
+
+        <div id="player">💖</div>
+
+        <div id="goal">URVI 💗</div>
+
+    </div>
+
+    <div class="controls">
+
+    <button onclick="moveUp()">⬆️</button>
+
+    <div>
+        <button onclick="moveLeft()">⬅️</button>
+        <button onclick="moveRight()">➡️</button>
+    </div>
+
+    <button onclick="moveDown()">⬇️</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+
+    <div class="letterBox">
+
+        <h1 style="margin-bottom:30px;">
+            “You Feel Like Home” 💗
+        </h1>
+
+        <div class="letterText">
+
+            <p>
+            Uk there a feeling in which u feel like u are at the peak of laziness and at the calmest of yourself , its where u don’t feel being judged or scared and you let your guard down and be the real u 💖
+            </p>
+
+            <p>
+            you can scream like mad dog while waking up , u can show the flaws u have and don’t have to hide it behind your strengths . u can just relax and do what u always wana do , yes that’s a feeling know as home for me its u 🏡💗
+            </p>
+
+            <p>
+            I don’t think I have ever been so clingy , clumsy like a child with anyone and that is one of my sides , yes I am too childish and the way u love the child in me after seeing that I am suree that I cannot love anyone like u 🥺💞
+            </p>
+
+            <p>
+            like I love u more than myself at this point . u are such a great person to be around the sense of emotional calm which runs down the entire nervous system is unexplainable it is the purest feeling I have ever felt ✨
+            </p>
+
+            <p>
+            you make me happy urvi , I am not sure how much happy I am able to keep after seeing the past some weeks but please know that I lovee you a lot 💗
+            </p>
+
+            <p>
+            if that feels less then I will tell you something that you entered my life so quietly and it changed so fast that now every small detail of my life carries a presence and a memory of yours 🌙
+            </p>
+
+            <p>
+            the moon feels less lonely as all my nights are yours , every song feels different because it reminds me of our special moments and the love we have for each other 🎶💖
+            </p>
+
+            <p>
+            you know there is something know as the mind palace , learned about it from the series , which means that your every thought and memory is stored in the heart and mind 🫶
+            </p>
+
+            <p>
+            and if this is true I am damn sure that every street and road of that mind palace of mine leads to u because u are most abundant feeling in my heart 💗
+            </p>
+
+            <p>
+            and everywhere in this palace your laughter echoes which gives me strength to smile and feel loved which I never felt ever in my life 🥺
+            </p>
+
+            <p>
+            ik it got kind of too poetic for u but just understand the feelings urvii 💞
+            </p>
+
+            <p>
+            uk the time we have spent with each other teasing one another , crying in front of each other and always holding hands no matter what comes in between us that is strongest bond urvii ✨
+            </p>
+
+            <p>
+            after all my day feels incomplete without u which is feeling I am having from past few weeks but its okay ik it’s a phase of us and it would end soon 💗
+            </p>
+
+            <p>
+            uk the day I confessed in the night while we were talking to each other in 3rd person perspective it was the most amazing night ever 🌙
+            </p>
+
+            <p>
+            I slept with a very broad smile on my face which I don’t think can be matched to anything else , it was the most amazing thing that happened to me 💖
+            </p>
+
+            <p>
+            urvi u are the most amazing thing that happened to me 🥺
+            </p>
+
+            <p>
+            I lovee you baby girl and u will always be my top priority in any case 💞
+            </p>
+
+            <p>
+            I am so much in loveeeeeeee that no one and nothing can change that feeling for me 💗
+            </p>
+
+        </div>
+
+        <!-- LETTER 2 PHOTOS -->
+
+        <div class="memoryGallery">
+
+            <img src="photo9.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+
+            <img src="photo10.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+
+            <img src="photo11.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+
+            <img src="photo12.jpg" style="width:250px; border-radius:20px; margin:20px 0;">
+
+        </div>
+
+        <button onclick="goToFinalGame()">
+    Final Game 💖
+</button>
+
+    </div>
+
+</div>
+
+<!-- PAGE 7 : FINAL GAME -->
+
+<div id="page7" class="page">
+
+    <h1>Catch The Memories 💖</h1>
+
+    <p style="font-size:22px;">
+        Catch our memories and love 💞
+    </p>
+
+    <div id="memoryGame">
+
+        <div id="basket">🧺</div>
+
+    </div>
+    <div class="controls">
+
+    <button onclick="moveBasketLeft()">⬅️</button>
+
+    <button onclick="moveBasketRight()">➡️</button>
+
+</div>
+
+    <div id="memoryScore">
+        Love Score: 0 / 15 💗
+    </div>
+
+</div>
+<!-- PAGE 8 -->
+
+<div id="page8" class="page">
+
+    <h1>No Matter What Happens… Choose Me Again 🫶</h1>
+
+    <div class="letterBox">
+
+        <div class="letterText">
+         <p>
+                I wana be there on all your birthdays celebrating this special day of yours...
+            </p>
+
+            <p>
+                I am really happy for the day when u sensed that u had something for me because I am the luckiest guy to be chosen by an amazing girl like you 💖
+            </p>
+
+            <p>
+                Urvii, I hope u choose me every time because I will be choosing u every single day of my life.
+            </p>
+
+            <p>
+                I see a future with u which is filled with joy and happiness and I would work as hard as I can to make this work.
+            </p>
+
+            <p>
+                I know our journey will be difficult and we will have a thousand fights, but at the end of the day it is always your arms where I will want to be.
+            </p>
+
+            <p>
+                I don't dream about a perfect life with you.
+                I dream about a real one.
+            </p>
+
+            <p>
+                I dream about the days when we are tired after work and still ask each other how our day was.
+            </p>
+
+            <p>
+                I dream about the arguments we will have and still choosing each other even when it becomes difficult.
+            </p>
+
+            <p>
+                I want to see your hair turn silver and your smile gain those little lines that come from a lifetime of laughter.
+            </p>
+
+            <p>
+                I want us to grow old enough that we forget small things but never forget each other.
+            </p>
+
+            <p>
+                One day I hope we sit together on a quiet evening looking back at a life that wasn't perfect but was filled with love.
+            </p>
+
+            <p>
+                I don't want a hundred stories.
+                I just want one story...
+                and I want that story to be with you.
+            </p>
+
+            <p>
+                I know life changes and situations change but no matter what happens I will always want happiness for you above everything else.
+            </p>
+
+            <p>
+                I am really happy that I am able to express my love for you and believe me Urvii, I will cherish you forever.
+            </p>
+
+            <p>
+                I hope all these games and letters made you smile 💖
+            </p>
+
+            <p>
+                This website is kind of yours forever.
+            </p>
+
+            <p>
+                Whenever you feel sad, lonely, stressed or miss me, come back here and read these letters again.
+            </p>
+
+            <p>
+                Because every memory, every photo and every word written here was written with love.
+            </p>
+
+            <p>
+                Happy Birthday Baby ❤️
+            </p>
+
+            <p>
+                I loveeeeeee youuuuu a lottttttt sweetheart 💖
+            </p>
+
+        </div>
+
+        <div class="memoryGallery">
+
+            <img src="photo23.jpg"style="width:250px; border-radius:20px; margin:20px 0;">
+            <img src="photo21.jpg"style="width:250px; border-radius:20px; margin:20px 0;">
+            <img src="photo24.jpg"style="width:250px; border-radius:20px; margin:20px 0;">
+            <img src="photo25.jpg"style="width:250px; border-radius:20px; margin:20px 0;">
+
+        </div>
+
+    </div>
+
+</div>
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startExperience(){
+
+    let music = document.getElementById("bgMusic");
+
+    music.play();
+
+    goToPage2();
+}
+function goToPage2() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function goToGame() {
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page3").classList.add("active");
+}
+
+function goToLetter() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("page3").classList.remove("active");
+    document.getElementById("page4").classList.add("active");
+}
+function goToMaze() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("page4").classList.remove("active");
+    document.getElementById("page5").classList.add("active");
+}
+function startGame() {
+
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("instructions").style.display = "none";
+    document.getElementById("gameCanvas").style.display = "block";
+    document.getElementById("score").style.display = "block";
+
+    document.getElementById("bgMusic").play();
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let player = { x: 200, y: 450 };
+    let coins = [];
+    let score = 0;
+
+    document.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        player.x = e.clientX - rect.left;
+    });
+
+    function spawnCoin() {
+        coins.push({ x: Math.random() * 380, y: 0 });
+    }
+
+    function drawHeart(x, y) {
+        ctx.fillStyle = "pink";
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.arc(x - 5, y, 5, 0, Math.PI);
+        ctx.arc(x + 5, y, 5, 0, Math.PI);
+        ctx.lineTo(x, y + 10);
+        ctx.fill();
+    }
+
+    function update() {
+        ctx.clearRect(0, 0, 400, 500);
+
+        drawHeart(player.x, player.y);
+
+        coins.forEach((coin, i) => {
+            coin.y += 3;
+
+            ctx.fillStyle = "gold";
+            ctx.beginPath();
+            ctx.arc(coin.x, coin.y, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            let dx = coin.x - player.x;
+            let dy = coin.y - player.y;
+            let dist = Math.sqrt(dx*dx + dy*dy);
+
+            if (dist < 20) {
+                coins.splice(i, 1);
+                score++;
+                document.getElementById("score").innerText = "Score: " + score + " / 20";
+
+                if (score >= 20) endGame();
+            }
+        });
+
+        requestAnimationFrame(update);
+    }
+
+    let interval = setInterval(spawnCoin, 600);
+    update();
+
+    function endGame() {
+        clearInterval(interval);
+
+        document.getElementById("gameCanvas").style.display = "none";
+        document.getElementById("score").style.display = "none";
+        document.getElementById("gameOver").style.display = "block";
+    }
+}
+
+let player = document.getElementById("player");
+
+let x = 20;
+let y = 20;
+
+document.addEventListener("keydown", function(e){
+
+    if(!document.getElementById("page5").classList.contains("active")) return;
+
+    if(e.key === "ArrowRight") x += 10;
+    if(e.key === "ArrowLeft") x -= 10;
+    if(e.key === "ArrowUp") y -= 10;
+    if(e.key === "ArrowDown") y += 10;
+
+    x = Math.max(0, Math.min(360, x));
+    y = Math.max(0, Math.min(460, y));
+
+    player.style.left = x + "px";
+    player.style.top = y + "px";
+
+    checkWin();
+
+});
+
+function checkWin(){
+
+    if(x > 300 && y > 420){
+
+        document.body.innerHTML += `
+        <div class="win-screen">
+
+            <h1>💖 You Found Her 💖</h1>
+
+            <p style="font-size:28px; color:#ff1493; text-align:center; max-width:700px;">
+            No matter how lost I get…
+            my heart always finds its way back to you 💗
+            </p>
+
+            <button onclick="openLetter2()">
+                Open Letter 💌
+            </button>
+
+        </div>
+        `;
+    }
+}
+
+function openLetter2(){
+    document.getElementById("bgMusic").play();
+
+    document.querySelector(".win-screen").remove();
+
+    document.getElementById("page5").classList.remove("active");
+
+    document.getElementById("page6").classList.add("active");
+}
+function goToFinalGame(){
+    document.getElementById("bgMusic").play();
+
+    document.getElementById("page6").classList.remove("active");
+
+    document.getElementById("page7").classList.add("active");
+
+    startMemoryGame();
+}
+function moveRight(){
+    x += 10;
+    x = Math.min(360, x);
+    player.style.left = x + "px";
+    checkWin();
+}
+
+function moveLeft(){
+    x -= 10;
+    x = Math.max(0, x);
+    player.style.left = x + "px";
+    checkWin();
+}
+
+function moveUp(){
+    y -= 10;
+    y = Math.max(0, y);
+    player.style.top = y + "px";
+    checkWin();
+}
+
+function moveDown(){
+    y += 10;
+    y = Math.min(460, y);
+    player.style.top = y + "px";
+    checkWin();
+}
+
+function startMemoryGame(){
+
+    let basket = document.getElementById("basket");
+    let game = document.getElementById("memoryGame");
+
+    let basketX = 180;
+    let score = 0;
+
+    document.addEventListener("mousemove",(e)=>{
+
+        let rect = game.getBoundingClientRect();
+
+        basketX = e.clientX - rect.left;
+
+        basketX = Math.max(0,Math.min(430,basketX));
+
+        basket.style.left = basketX + "px";
+    });
+
+    function moveBasketLeft(){
+
+    basketX -= 40;
+
+    basketX = Math.max(0, basketX);
+
+    basket.style.left = basketX + "px";
+}
+
+function moveBasketRight(){
+
+    basketX += 40;
+
+    basketX = Math.min(430, basketX);
+
+    basket.style.left = basketX + "px";
+}
+
+    function createMemory(){
+
+        let item = document.createElement("div");
+
+        item.classList.add("falling");
+
+       let things = [
+
+    "💖 Kaju",
+    "🥺 Mad Boy",
+    "🌸 Urviiiii",
+    "💞 Baby Girl",
+    "😂 Lamba Lambaaa",
+    "✨ Mind Palace",
+    "🫶 Hand Holding",
+    "💌 3rd Person POV",
+    "🥹 Your Smile killer ",
+    "🌙 Moon Feels Less Lonely",
+    "🍟 Foodie",
+    "🎀 fashon lover ",
+    "💖 urchit",
+    "📸 first kiss 25 april",
+    "🧸 u are my teddy bear "
+
+];
+        let randomThing =
+things[Math.floor(Math.random()*things.length)];
+
+if(Math.random() > 0.5){
+
+    item.innerHTML = randomThing;
+
+}else{
+
+    let photos = [
+        "photo13.jpg",
+        "photo14.jpg",
+        "photo15.jpg",
+        "photo16.jpg",
+        "photo17.jpg",
+        "photo18.jpg",
+        "photo19.jpg",
+        "photo20.jpg"
+
+
+    ];
+
+    let randomPhoto =
+    photos[Math.floor(Math.random()*photos.length)];
+
+    item.innerHTML =
+    `<img src="${randomPhoto}"
+    style="
+        width:70px;
+        height:70px;
+        object-fit:cover;
+        border-radius:15px;
+        border:3px solid white;
+    ">`;
+}
+
+        item.style.left =
+            Math.random()*430 + "px";
+
+        game.appendChild(item);
+
+        let fall = setInterval(()=>{
+
+            let itemTop =
+                parseInt(window.getComputedStyle(item).top);
+
+            let itemLeft =
+                parseInt(window.getComputedStyle(item).left);
+
+            if(
+                itemTop > 500 &&
+                itemLeft > basketX-40 &&
+                itemLeft < basketX+40
+            ){
+
+                score++;
+
+                document.getElementById("memoryScore")
+                .innerHTML =
+                "Love Score: " + score + " / 15 💗";
+
+                item.remove();
+
+                clearInterval(fall);
+
+                if(score >= 15){
+
+                    finalWin();
+                }
+            }
+
+            if(itemTop > 620){
+
+                item.remove();
+
+                clearInterval(fall);
+            }
+
+        },50);
+    }
+
+    setInterval(createMemory,1200);
+}
+
+function finalWin(){
+
+    document.body.innerHTML += `
+
+    <div class="win-screen">
+
+        <h1 style="font-size:60px;">
+            💖 You Collected Every Memory 💖
+        </h1>
+
+        <p style="
+            font-size:28px;
+            max-width:800px;
+            text-align:center;
+            color:#ff1493;
+        ">
+
+        No matter how many moments pass…
+        I’ll always choose you 💗
+
+        </p>
+
+        <button onclick="openFinalLetter()">
+            Open Final Letter 💌
+        </button>
+
+    </div>
+    `;
+}
+
+function openFinalLetter(){
+    document.getElementById("bgMusic").play();
+
+    document.querySelector(".win-screen").remove();
+
+    document.getElementById("page7").classList.remove("active");
+
+    document.getElementById("page8").classList.add("active");
+
+}
+</script>
+
+</body>
+</html>sssssss
